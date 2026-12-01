@@ -137,6 +137,7 @@ import com.galaxyrio.gracelauncher.ui.components.AppStack
 import com.galaxyrio.gracelauncher.ui.drawer.AppDrawerScreen
 import com.galaxyrio.gracelauncher.ui.drawer.AppListModel
 import com.galaxyrio.gracelauncher.ui.home.HomeScreen
+import com.galaxyrio.gracelauncher.ui.home.FrostHomeScreen
 import com.galaxyrio.gracelauncher.ui.home.rememberHeadphonesConnected
 import com.galaxyrio.gracelauncher.ui.home.rememberHomeTime
 import com.galaxyrio.gracelauncher.ui.home.WidgetScreen
@@ -1284,43 +1285,10 @@ internal fun LauncherScreen(
                 .then(if (drawerTransition != null) Modifier.background(homeScrim) else Modifier),
           ) { page ->
            if (page == 0 && (homeEnabled || editingHome)) {
-            HomeScreen(
+            FrostHomeScreen(
                 uiState = uiState,
-                topSpace = homeTop,
-                onContentTop = { homeContentTop = it },
                 onLaunchApp = onLaunchApp,
-                onAppDetails = { overlay = LauncherOverlay.AppDetails(it) },
-                onAppShortcuts = openAppPopup,
-                onDateClick = openAgenda,
-                onCalendarClick = { performDateAction(uiState.settings.calendar.dateTapAction) },
-                onCalendarLongClick = { performDateAction(uiState.settings.calendar.dateLongPressAction) },
-                onClockClick = onClockClick,
-                onWeatherClick = actions.openWeatherApp,
-                onWidgetMenu = { overlay = LauncherOverlay.HomeWidgetMenu },
-                onCustomWidgetMenu = { overlay = LauncherOverlay.CustomWidgetMenu },
-                actions = actions,
-                onWidgetEditingChange = { editingHomeContent = it },
-                editingLayout = editingHome,
-                widgetInputEnabled = !drawerOpen && overlay == null && buttonTransition == null && !systemActionAccess &&
-                    homePager.settledPage == 0 && !homePager.isScrollInProgress,
-                onHomeGesture = { gesture, position ->
-                    if (!drawerOpen && overlay == null && !editingHome && homePager.currentPage == 0 && !homePager.isScrollInProgress) {
-                        val origin = GraceButtonOrigin(Rect(position.x - homeGestureRadius, position.y - homeGestureRadius,
-                            position.x + homeGestureRadius, position.y + homeGestureRadius))
-                        performGestureAction(uiState.settings.homeGestures.target(gesture), origin, fromButton = false)
-                    }
-                },
-                onTopOffsetChange = { offset -> actions.updateSettings { it.copy(homeLayout = it.homeLayout.copy(topOffsetDp = offset)) } },
-                onWidgetHeightChange = { height -> actions.updateSettings { it.copy(homeLayout = it.homeLayout.copy(widgetHeightDp = height)) } },
-                rowGestures = rowGestures,
-                highlightedAppKey = highlightedAppKey,
-                onOpenFolder = openFolder,
-                onEditFolder = editFolder,
-                onFolderDrag = dragFolder,
-                onFolderDragEnd = endFolderDrag,
-                onMediaCommand = actions.controlMedia,
-                onDismissMedia = actions.dismissMedia,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.padding(top = homeTop),
             )
            } else if (page != 0) {
             CompositionLocalProvider(LocalHomeAnimationTarget provides false) {
