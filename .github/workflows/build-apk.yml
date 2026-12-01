@@ -15,11 +15,6 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Pasang platform 37
-        run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-37" "build-tools;36.1.0"
-
       - name: Build debug APK
         run: |
           chmod +x gradlew
