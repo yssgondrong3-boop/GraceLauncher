@@ -3,6 +3,8 @@
 package com.galaxyrio.gracelauncher.ui.components
 
 import com.galaxyrio.gracelauncher.ui.theme.WithoutFontShadow
+import com.galaxyrio.gracelauncher.ui.theme.frostGlass
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.*
@@ -40,9 +42,9 @@ internal fun LauncherSearchBar(
         if (autoFocus && enabled) focusRequester.requestFocus()
     }
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().frostGlass(SearchBarDefaults.inputFieldShape),
         shape = SearchBarDefaults.inputFieldShape,
-        color = colors.containerColor,
+        color = Color.Transparent,
         tonalElevation = SearchBarDefaults.TonalElevation,
         shadowElevation = SearchBarDefaults.ShadowElevation,
     ) {
