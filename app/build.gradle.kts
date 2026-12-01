@@ -8,13 +8,13 @@ plugins {
 
 android {
     namespace = "com.galaxyrio.gracelauncher"
-    compileSdk = 36
+    compileSdk = 37
     buildToolsVersion = "36.1.0"
 
     defaultConfig {
         applicationId = "com.galaxyrio.gracelauncher"
         minSdk = 28
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 17
         versionName = "1.3.0"
 
