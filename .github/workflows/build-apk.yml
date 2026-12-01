@@ -15,9 +15,13 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Pasang Android SDK 37
+      - name: Perbarui dan pasang Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Pasang platform 37
         run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.1.0"
+          yes | sdkmanager --licenses > /dev/null
+          sdkmanager "platforms;android-37" "build-tools;36.1.0"
 
       - name: Build debug APK
         run: |
